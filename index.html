@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="DATE — uma calculadora simples para realizar cálculos e consultas de datas.">
+    <title>DATE 1.0 | Calculadora de Datas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <a class="brand" href="#" aria-label="DATE - Página inicial">
+                <span class="brand-name">DATE</span>
+                <span class="brand-version">1.0</span>
+            </a>
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="intro">
+                <span class="eyebrow">CALCULADORA DE DATAS</span>
+                <h1>Suas datas, <span>sem complicação.</span></h1>
+                <p>Calcule intervalos, descubra novas datas e consulte informações de qualquer dia.</p>
+            </section>
+
+            <section class="tools" aria-label="Ferramentas de cálculo de datas">
+
+                <article class="tool-card">
+                    <div class="card-heading">
+                        <span class="card-number">01</span>
+                        <div>
+                            <h2>Diferença entre datas</h2>
+                            <p>Descubra quantos dias existem entre duas datas.</p>
+                        </div>
+                    </div>
+
+                    <form id="differenceForm" class="form">
+                        <div class="field-group">
+                            <label for="startDate">Data inicial</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="endDate">Data final</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+
+                        <button class="primary-button" type="submit">
+                            Calcular diferença
+                        </button>
+                    </form>
+
+                    <div class="result" id="differenceResult" aria-live="polite" hidden></div>
+                </article>
+
+                <article class="tool-card">
+                    <div class="card-heading">
+                        <span class="card-number">02</span>
+                        <div>
+                            <h2>Adicionar ou subtrair dias</h2>
+                            <p>Encontre uma data a partir de um período.</p>
+                        </div>
+                    </div>
+
+                    <form id="adjustForm" class="form">
+                        <div class="field-group">
+                            <label for="baseDate">Data de referência</label>
+                            <input type="date" id="baseDate" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="dayAmount">Quantidade de dias</label>
+                            <input
+                                type="number"
+                                id="dayAmount"
+                                min="0"
+                                max="1000000"
+                                step="1"
+                                placeholder="Ex.: 30"
+                                required
+                            >
+                        </div>
+
+                        <div class="field-group">
+                            <label for="adjustmentType">Operação</label>
+                            <select id="adjustmentType">
+                                <option value="add">Adicionar dias</option>
+                                <option value="subtract">Subtrair dias</option>
+                            </select>
+                        </div>
+
+                        <button class="primary-button" type="submit">
+                            Calcular nova data
+                        </button>
+                    </form>
+
+                    <div class="result" id="adjustResult" aria-live="polite" hidden></div>
+                </article>
+
+                <article class="tool-card tool-card-full">
+                    <div class="card-heading">
+                        <span class="card-number">03</span>
+                        <div>
+                            <h2>Consultar uma data</h2>
+                            <p>Veja informações sobre um dia específico.</p>
+                        </div>
+                    </div>
+
+                    <form id="infoForm" class="form">
+                        <div class="field-group">
+                            <label for="infoDate">Escolha uma data</label>
+                            <input type="date" id="infoDate" required>
+                        </div>
+
+                        <button class="primary-button" type="submit">
+                            Consultar data
+                        </button>
+                    </form>
+
+                    <div class="result" id="infoResult" aria-live="polite" hidden></div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>DATE 1.0</span>
+            <span>Simples assim.</span>
+        </footer>
+    </div>
+</body>
+</html>
