@@ -1,1 +1,454 @@
 
+/* ========================================
+   DATE 1.0 — ESTILOS PRINCIPAIS
+   ======================================== */
+
+/* Variáveis */
+:root {
+    color-scheme: dark;
+
+    --background: #0b0d12;
+    --surface: #131722;
+    --surface-secondary: #191f2b;
+    --border: #303747;
+
+    --primary: #c4a7ff;
+    --primary-strong: #7041c7;
+    --primary-hover: #6033b3;
+    --secondary: #38bdf8;
+
+    --text: #f1f3f9;
+    --text-secondary: #a0a8b8;
+
+    --success: #55d6a0;
+    --danger: #ff8585;
+
+    --radius: 16px;
+    --transition: 180ms ease;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #f5f6fa;
+    --surface: #ffffff;
+    --surface-secondary: #f0eff6;
+    --border: #dfe2eb;
+
+    --primary: #6336b5;
+    --primary-strong: #7041c7;
+    --primary-hover: #6033b3;
+    --secondary: #087ca7;
+
+    --text: #202333;
+    --text-secondary: #626a7b;
+
+    --success: #16875b;
+    --danger: #c43d3d;
+}
+
+/* Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Estrutura */
+.app-container {
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+.header {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-version {
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--text);
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.theme-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Apresentação */
+.intro {
+    max-width: 680px;
+    padding: 76px 0 48px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.intro h1 {
+    margin-top: 15px;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.intro h1 span {
+    color: var(--primary);
+}
+
+.intro p {
+    max-width: 550px;
+    margin-top: 17px;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* Cartões */
+.tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 70px;
+}
+
+.tool-card {
+    min-width: 0;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.tool-card-full {
+    grid-column: 1 / -1;
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card-number {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.card-heading h2 {
+    font-size: 1.12rem;
+    line-height: 1.4;
+}
+
+.card-heading p {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+/* Formulários */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field-group label {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.field-group input,
+.field-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-secondary);
+    color: var(--text);
+    accent-color: var(--primary-strong);
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.field-group input:hover,
+.field-group select:hover {
+    border-color: var(--primary);
+}
+
+.field-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.75;
+}
+
+.field-group input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+/* Botões */
+.primary-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 3px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--primary-strong);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.primary-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.primary-button:active {
+    transform: translateY(0);
+}
+
+/* Resultados */
+.result {
+    margin-top: 22px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-secondary);
+    overflow-wrap: anywhere;
+}
+
+.result-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.result-value {
+    display: block;
+    color: var(--primary);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.result-description {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.result-error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.result-detail {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.result-detail span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.result-detail strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.95rem;
+}
+
+/* Rodapé */
+.footer {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+    .app-container {
+        width: min(100% - 32px, 560px);
+    }
+
+    .intro {
+        padding: 58px 0 35px;
+    }
+
+    .tools {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-bottom: 50px;
+    }
+
+    .tool-card-full {
+        grid-column: auto;
+    }
+
+    .tool-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .app-container {
+        width: calc(100% - 24px);
+    }
+
+    .tool-card {
+        padding: 18px;
+    }
+
+    .card-heading {
+        gap: 11px;
+    }
+
+    .intro h1 {
+        font-size: 2rem;
+    }
+
+    .result-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
