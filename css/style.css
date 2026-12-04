@@ -1,24 +1,33 @@
 
 /* ========================================
    DATE 1.0 — ESTILOS PRINCIPAIS
+   Identidade visual DEVLAB
    ======================================== */
 
 /* Variáveis */
 :root {
     color-scheme: dark;
 
-    --background: #0b0d12;
-    --surface: #131722;
-    --surface-secondary: #191f2b;
-    --border: #303747;
+    --background: #0b1014;
+    --surface: #111a20;
+    --surface-secondary: #17232b;
+    --surface-hover: #1d2b34;
+    --border: #2a3942;
+    --border-strong: #40535d;
 
-    --primary: #c4a7ff;
-    --primary-strong: #7041c7;
-    --primary-hover: #6033b3;
-    --secondary: #38bdf8;
+    --primary: #65d6c4;
+    --primary-hover: #8ae4d6;
+    --primary-soft: rgba(101, 214, 196, 0.12);
 
-    --text: #f1f3f9;
-    --text-secondary: #a0a8b8;
+    --button-bg: #32b8a5;
+    --button-hover: #65d6c4;
+    --button-text: #071411;
+
+    --secondary: #65d6c4;
+
+    --text: #f1f5f7;
+    --text-secondary: #c0cbd1;
+    --text-muted: #9aaab3;
 
     --success: #55d6a0;
     --danger: #ff8585;
@@ -30,18 +39,26 @@
 [data-theme="light"] {
     color-scheme: light;
 
-    --background: #f5f6fa;
+    --background: #f5f7f8;
     --surface: #ffffff;
-    --surface-secondary: #f0eff6;
-    --border: #dfe2eb;
+    --surface-secondary: #f5f7f8;
+    --surface-hover: #e7efef;
+    --border: #d5dfe2;
+    --border-strong: #b9c9ce;
 
-    --primary: #6336b5;
-    --primary-strong: #7041c7;
-    --primary-hover: #6033b3;
-    --secondary: #087ca7;
+    --primary: #087f70;
+    --primary-hover: #066b5e;
+    --primary-soft: rgba(8, 127, 112, 0.09);
 
-    --text: #202333;
-    --text-secondary: #626a7b;
+    --button-bg: #087f70;
+    --button-hover: #066b5e;
+    --button-text: #ffffff;
+
+    --secondary: #087f70;
+
+    --text: #182329;
+    --text-secondary: #394950;
+    --text-muted: #52646d;
 
     --success: #16875b;
     --danger: #c43d3d;
@@ -273,7 +290,7 @@ a:focus-visible {
     border-radius: 9px;
     background: var(--surface-secondary);
     color: var(--text);
-    accent-color: var(--primary-strong);
+    accent-color: var(--primary);
     transition:
         border-color var(--transition),
         background var(--transition);
@@ -285,8 +302,8 @@ a:focus-visible {
 }
 
 .field-group input::placeholder {
-    color: var(--text-secondary);
-    opacity: 0.75;
+    color: var(--text-muted);
+    opacity: 1;
 }
 
 .field-group input::-webkit-calendar-picker-indicator {
@@ -301,8 +318,8 @@ a:focus-visible {
     padding: 11px 16px;
     border: 0;
     border-radius: 9px;
-    background: var(--primary-strong);
-    color: #ffffff;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-size: 0.92rem;
     font-weight: 700;
     transition:
@@ -311,7 +328,7 @@ a:focus-visible {
 }
 
 .primary-button:hover {
-    background: var(--primary-hover);
+    background: var(--button-hover);
     transform: translateY(-1px);
 }
 
