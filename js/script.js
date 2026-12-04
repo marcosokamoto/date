@@ -134,19 +134,22 @@ function setTheme(theme) {
     document.documentElement.dataset.theme = isLight ? "light" : "dark";
 
     themeToggle.innerHTML = isLight ? moonIcon : sunIcon;
+
     themeToggle.setAttribute(
         "aria-label",
         isLight ? "Ativar tema escuro" : "Ativar tema claro"
     );
+
     themeToggle.setAttribute("aria-pressed", String(isLight));
 
     document
         .querySelector('meta[name="theme-color"]')
-        .setAttribute("content", isLight ? "#f5f6fa" : "#0b0d12");
+        .setAttribute("content", isLight ? "#f5f7f8" : "#0b1014");
 }
 
 themeToggle.addEventListener("click", () => {
     const currentTheme = document.documentElement.dataset.theme || "dark";
+
     setTheme(currentTheme === "dark" ? "light" : "dark");
 });
 
@@ -234,7 +237,7 @@ adjustForm.addEventListener("submit", (event) => {
             </strong>
             <p class="result-description">
                 ${operationLabel} ${amount.toLocaleString("pt-BR")} ${dayLabel}
-                ${amount === 1 ? "à" : "à"} data ${formatShortDate(baseDate)}.
+                em relação à data ${formatShortDate(baseDate)}.
             </p>
         `
     );
